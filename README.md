@@ -2,7 +2,7 @@
 
 A local market research workstation for checking daily price data, exploring indicators and replaying research against the data available on a given date.
 
-I'm [Abdul Bari Siddiqia](https://github.com/AbdulBa4i), a final-year Information Science Engineering student interested in machine learning and business analytics. My work on [BizGuard AI](https://github.com/AbdulBa4i/bizguard-ai-public) focuses on explaining predictions. In this project I'm interested in an earlier question. What data went into the analysis, and was it usable?
+I'm [Abdul Bari Siddiqua](https://github.com/AbdulBa4i), a final-year Information Science Engineering student interested in machine learning and business analytics. My work on [BizGuard AI](https://github.com/AbdulBa4i/bizguard-ai-public) focuses on explaining predictions. In this project I'm interested in an earlier question. What data went into the analysis, and was it usable?
 
 I adapted an existing workstation and added a standalone Python check for daily market data. I also updated the dashboard and replaced machine-specific setup paths with project-relative defaults.
 
