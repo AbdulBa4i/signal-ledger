@@ -1,3 +1,7 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
 from io import StringIO
 import unittest
 from scripts.check_bars import inspect_bars
@@ -26,3 +30,17 @@ class BarChecks(unittest.TestCase):
         for text in ["", HEADER, "date,price\n"]:
             with self.assertRaises(ValueError):
                 inspect_bars(StringIO(text))
+
+    def test_cli_counts_two_errors_on_one_line_once(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [sys.executable, "scripts/check_bars.py", "data/fixtures/invalid-bars.csv"],
+            cwd=root, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {
+            "rows": 3, "invalid_rows": 1,
+            "issues": [{"line": 2, "errors": [
+                "price outside low/high range", "negative volume"
+            ]}],
+        })

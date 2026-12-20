@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Signal Ledger | Abdul Bari Siddiqua',
+  title: 'Signal Ledger',
   description: 'Private, local market intelligence workstation'
 };
 

@@ -638,7 +638,7 @@ export default function Workstation() {
     setCommandOpen(false); setCommandQuery('');
   };
 
-  return <div className="app"><aside className="rail"><div className="brand"><span className="brand-mark">SL</span><div><strong>SIGNAL LEDGER</strong><small>Abdul Bari Siddiqua</small></div></div>
+  return <div className="app"><aside className="rail"><div className="brand"><span className="brand-mark">SL</span><div><strong>SIGNAL LEDGER</strong><small>Market research</small></div></div>
     <div className="rail-label">Workspace</div><nav className="nav" aria-label="Main navigation">{NAV.map((item) => {
       const Icon = item.icon; return <button key={item.id} onClick={() => { if (item.id === 'cortex') setCortexFocus(view === 'market-state' ? 'market' : 'instrument'); navigate(item.id); }} className={view === item.id ? 'active' : ''}>
         <Icon />{item.label}<span className="key">{item.key}</span></button>;

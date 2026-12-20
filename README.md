@@ -2,8 +2,6 @@
 
 A local market research workstation for checking daily price data, exploring indicators and replaying research against the data available on a given date.
 
-I'm [Abdul Bari Siddiqua](https://github.com/AbdulBa4i), a final-year Information Science Engineering student interested in machine learning and business analytics. My work on [BizGuard AI](https://github.com/AbdulBa4i/bizguard-ai-public) focuses on explaining predictions. In this project I'm interested in an earlier question. What data went into the analysis, and was it usable?
-
 I adapted an existing workstation and added a standalone Python check for daily market data. I also updated the dashboard and replaced machine-specific setup paths with project-relative defaults.
 
 ## Check a CSV in under a minute
@@ -14,7 +12,13 @@ Run this from the repository root with Python 3.12 or later. The checker uses th
 python3 scripts/check_bars.py data/fixtures/sample-bars.csv
 ```
 
-The synthetic sample has three rows and zero issues. To try a failure case, copy the file, change the first close from 103 to 110 and run the command on your copy. The checker flags line 2 because the reported high is 104.
+The synthetic sample has three rows and zero issues. Run the same check on a deliberately malformed copy.
+
+```sh
+python3 scripts/check_bars.py data/fixtures/invalid-bars.csv
+```
+
+The command exits with code 1. It reports one invalid row out of three. On line 2, the close of 110 exceeds the high of 104 and the volume is negative. Both errors belong to the same row.
 
 Use one instrument per file and the header `date,open,high,low,close,volume`. The checker reports duplicate or out-of-order dates, malformed rows, non-finite values, prices outside the daily range and negative volume. It leaves the file unchanged. Exit codes are 0 for clean rows, 1 for row issues and 2 for file or header errors. It doesn't check exchange calendars or verify prices against a provider.
 
@@ -50,5 +54,3 @@ npm --prefix apps/workstation test
 ```
 
 The [analytics notes](docs/analytics/PHASE_2_ANALYTICS.md) explain how the indicators are calculated. Historical validation reports describe earlier pilot environments. Machine-specific deployment records are excluded from this edition.
-
-[More projects](https://github.com/AbdulBa4i?tab=repositories) · [LinkedIn](https://www.linkedin.com/in/abdul-bari-164569400/)
